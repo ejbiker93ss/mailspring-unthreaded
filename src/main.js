@@ -80,7 +80,7 @@ export function activate() {
 
     location: WorkspaceStore.Sheet.Global.Toolbar.Right,
 
-    modes: ['split', 'list'],
+    modes: ['split', 'splitVertical', 'list'],
 
   });
 

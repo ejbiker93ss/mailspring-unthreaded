@@ -8,6 +8,8 @@ import {
 } from 'mailspring-exports';
 import { RetinaImg } from 'mailspring-component-kit';
 
+import { isMessageInTrash } from './message-trash';
+
 export default class UnthreadedMessageTrashButton extends React.Component {
   static displayName = 'UnthreadedMessageTrashButton';
 
@@ -27,13 +29,7 @@ export default class UnthreadedMessageTrashButton extends React.Component {
   };
 
   _inTrashFolder() {
-    const { message } = this.props;
-    const trash = CategoryStore.getTrashCategory(message.accountId);
-    if (!trash) {
-      return false;
-    }
-
-    return !!message.folder && message.folder.id === trash.id;
+    return isMessageInTrash(this.props.message);
   }
 
   _trashSingleMessage = async event => {

@@ -1,7 +1,8 @@
-import { React, Rx, Utils, Actions, DatabaseStore, FocusedPerspectiveStore, CategoryStore } from 'mailspring-exports';
+import { React, Rx, Utils, Actions, DatabaseStore, FocusedPerspectiveStore } from 'mailspring-exports';
 import { Spinner, ScrollRegion } from 'mailspring-component-kit';
 import MailspringStore from 'mailspring-store';
 
+import { isMessageInTrash } from './message-trash';
 import UnthreadedState from './unthreaded-state';
 
 const { Message } = require('mailspring-exports');
@@ -138,12 +139,7 @@ class VisibleMessagesStore extends MailspringStore {
       return true;
     }
 
-    const trash = CategoryStore.getTrashCategory(message.accountId);
-    if (!trash) {
-      return true;
-    }
-
-    return !message.folder || message.folder.id !== trash.id;
+    return !isMessageInTrash(message);
   }
 
   _scheduleMessageReload(delay = 100) {
@@ -369,16 +365,7 @@ export default class UnthreadedThreadList extends React.Component {
   }
 
   _isInTrash(item) {
-    if (!item || !item.message) {
-      return false;
-    }
-
-    const trash = CategoryStore.getTrashCategory(item.message.accountId);
-    if (!trash) {
-      return false;
-    }
-
-    return !!item.message.folder && item.message.folder.id === trash.id;
+    return !!item && !!item.message && isMessageInTrash(item.message);
   }
 
   _renderItem(item, { nested = false, isLast = false, onClick = null } = {}) {
