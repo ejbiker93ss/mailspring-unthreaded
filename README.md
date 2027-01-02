@@ -8,7 +8,7 @@ By default, Mailspring groups emails by conversation (thread). This plugin gives
 
 ### Features
 
-- **Toggle between views** — A "Switch to Unthreaded" / "Switch to Threaded" button appears at the top of the mail list. Click it to flip between modes at any time.
+- **Toggle between views** — The **Threaded**, **Grouped** and **Ungrouped** buttons in the toolbar switch views at any time. They show as icons when the toolbar is short on space; hover one to see what it does.
 - **Individual message list** — In unthreaded mode, each email message is listed separately, sorted by date (newest first).
 - **Thread grouping** — Messages that belong to the same thread are visually grouped together in the list. Threads with more than one message show a caret that lets you expand or collapse the group.
 - **Single-message viewer** — When you click on a message, only that specific message is shown in the reading pane, without the other replies in the thread stacking below it.
@@ -46,4 +46,4 @@ This compiles the TypeScript/JSX source in `src/` into the `lib/` directory usin
 
 ## Usage
 
-After installation a **Switch to Unthreaded** button appears in the toolbar above your mail list. Click it to enter unthreaded mode. Click **Switch to Threaded** to return to Mailspring's default view.
+After installation the **Threaded**, **Grouped** and **Ungrouped** buttons appear in the toolbar. Click **Grouped** or **Ungrouped** to see individual messages, grouped by thread or as a flat list. Click **Threaded** to return to Mailspring's default view.
