@@ -16,6 +16,7 @@ export default class UnthreadedMessageList extends React.Component {
     super(props);
     this.state = this._getState();
     this._quotedExpandedForMessageId = null;
+    this._scrolledMessageId = null;
   }
 
   componentDidMount() {
@@ -54,7 +55,7 @@ export default class UnthreadedMessageList extends React.Component {
     this._ensureExpanded();
     window.requestAnimationFrame(() => {
       this._applySingleMessageView();
-      this._scrollSelectedIntoView();
+      this._scrollToTopOfSelected();
       this._expandSelectedQuotedText();
 
       window.requestAnimationFrame(() => {
@@ -81,13 +82,19 @@ export default class UnthreadedMessageList extends React.Component {
     }
   }
 
-  _scrollSelectedIntoView() {
+  // Only the selected message is visible, so the top of the pane is its subject and header.
+  // Runs once per selection: a later update of the thread must not move the reader.
+  _scrollToTopOfSelected() {
     if (!this.state.enabled) {
+      this._scrolledMessageId = null;
       return;
     }
 
     const selected = this.state.selected && this.state.selected.message;
     if (!selected || MessageStore.threadId() !== (this.state.selected.thread || {}).id) {
+      return;
+    }
+    if (this._scrolledMessageId === selected.id) {
       return;
     }
 
@@ -98,18 +105,17 @@ export default class UnthreadedMessageList extends React.Component {
       }
 
       const items = MessageStore.items() || [];
-      const visibleIndex = items.findIndex(message => message.id === selected.id);
-      if (visibleIndex === -1) {
+      if (!items.some(message => message.id === selected.id)) {
         return;
       }
 
-      const renderedItems = node.querySelectorAll('.message-item-wrap');
-      const target = renderedItems[visibleIndex];
-      if (!target || !(target instanceof HTMLElement)) {
+      const pane = node.querySelector('.messages-wrap .scroll-region-content');
+      if (!pane) {
         return;
       }
 
-      target.scrollIntoView({ block: 'center', inline: 'nearest' });
+      pane.scrollTop = 0;
+      this._scrolledMessageId = selected.id;
     });
   }
 
